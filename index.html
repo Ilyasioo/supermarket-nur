@@ -133,10 +133,17 @@ body{background:#f8faf8}
 .store-button .chev{width:15px;height:15px}
 .main-header .header-actions{gap:4px}
 .header-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:53px;height:48px;color:var(--dark);font-size:11px;font-weight:600;border-radius:10px}
-.header-icon:hover,.header-icon.selected{background:var(--mint);color:var(--green)}
+.header-icon:hover,.header-icon.selected,.sale-header.active{background:var(--mint);color:var(--green)}
 .header-icon svg{width:23px;height:23px}
-.cart-icon-wrap{position:relative}
-.cart-icon-wrap b{position:absolute;top:-5px;right:-11px;background:var(--green);color:white;border-radius:12px;min-width:17px;font-size:10px;line-height:17px;padding:0 3px}
+.mobile-nav{position:fixed;display:flex;z-index:6}
+.bottom-cart b{border-radius:12px;min-width:17px;font-size:10px;line-height:17px;padding:0 4px;text-align:center}
+@media(width > 760px){
+ .mobile-nav{right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}
+ .mobile-nav button:not(.bottom-cart){display:none}
+ .bottom-cart{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 15px;border-radius:14px;background:var(--green);color:#fff;font-size:14px;font-weight:650;box-shadow:0 4px 16px #173c3138}
+ .bottom-cart:hover{background:#0e4936}
+ .bottom-cart b{background:#fff;color:var(--green)}
+}
 .secondary-nav{display:flex;align-items:center;gap:24px;height:43px;overflow:auto;scrollbar-width:none}
 .secondary-nav button{white-space:nowrap;font-size:14px;font-weight:650;padding:0;color:var(--dark)}
 .secondary-nav button:hover,.service-inner button:hover{color:var(--green);text-decoration:underline}
@@ -202,7 +209,13 @@ main.wrap{padding-top:16px}
  .main-header .brand{margin-right:auto}.catalog-button{padding:9px 11px;font-size:13px}
  .header-brand img{width:135px}
  .header-search{order:5;flex-basis:100%;height:41px}.header-search button{height:33px;font-size:13px;padding:0 12px}
- .main-header .header-actions{display:flex}.cart-header>span:last-child{display:none}
+ .main-header .header-actions{display:flex}
+ .mobile-nav{right:0;bottom:0;left:0;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:7px 0 max(7px,env(safe-area-inset-bottom))}
+ .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:40px;color:var(--muted);font-size:10px;font-weight:600}
+ .mobile-nav button.active,.mobile-nav .bottom-cart{color:var(--green)}
+ .bottom-cart{position:relative}
+ .bottom-cart b{position:absolute;top:-1px;left:calc(50% + 6px);background:var(--green);color:#fff}
+ .toast{bottom:calc(66px + env(safe-area-inset-bottom))}
  .banner-grid{grid-template-columns:1fr;gap:0}.banner-tile:nth-child(2){display:none}
  .banner-tile{min-height:210px;border-radius:16px;padding:18px;background-position:center}
  .banner-copy{max-width:57%}.banner-copy h1,.banner-copy h2{font-size:27px;letter-spacing:-.9px;margin:7px 0 11px}
@@ -318,7 +331,7 @@ body:has(.overlay.open .catalog-photos){overflow:hidden}
 .offer-card>img{position:absolute;right:0;bottom:0;width:40%;height:92%;object-fit:contain;mix-blend-mode:multiply}
 .offer-detail img{width:100%;height:190px;object-fit:contain}
 .offer-detail h3{margin:8px 0 0}.offer-detail p{margin:3px 0 10px}.offer-detail .price{margin-bottom:14px}
-.market-footer{background:#e8f0e9;border-top:1px solid var(--line);margin-top:38px;padding:28px 0 16px}
+.market-footer{background:#e8f0e9;border-top:1px solid var(--line);margin-top:38px;padding:28px 0 84px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .footer-grid h3{font-size:16px;color:var(--dark);margin:0 0 9px}
 .footer-grid>div:not(.footer-brand) button{display:block;color:var(--muted);padding:4px 0;text-align:left;font-size:14px}
@@ -334,7 +347,7 @@ body:has(.overlay.open .catalog-photos){overflow:hidden}
  .category-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:155px;grid-template-columns:none;overflow:auto;scrollbar-width:none;gap:8px}
  .category-tile{min-height:88px;padding:10px;border-radius:13px}.category-tile span{font-size:13px}
  .offer-row{grid-auto-columns:85%;gap:9px}.offer-card{min-height:150px;padding:12px}
- .market-footer{padding-bottom:72px;margin-top:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:15px}.footer-brand{grid-column:1/-1}
+ .market-footer{padding-bottom:calc(72px + env(safe-area-inset-bottom));margin-top:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:15px}.footer-brand{grid-column:1/-1}
 }
 
 .nur-header{z-index:7}
@@ -441,10 +454,10 @@ body:has(.overlay.open .order-panel){overflow:hidden}
    <button class="header-icon mobile-store" onclick="openStorePanel()" aria-label="Доставка и самовывоз"><svg><use href="#i-pin"/></svg></button>
    <button class="header-icon" id="favNav" onclick="navigate('favorites')" aria-label="Избранное"><svg><use href="#i-heart"/></svg><span>Избранное</span></button>
    <button class="header-icon profile-btn" onclick="openProfile()" aria-label="Профиль"><svg><use href="#i-user"/></svg><span>Профиль</span></button>
-   <button class="header-icon cart-header" onclick="openCart()" aria-label="Корзина"><span class="cart-icon-wrap"><svg><use href="#i-bag"/></svg><b id="cartCount">0</b></span><span>Корзина</span></button>
+   <button class="header-icon sale-header" data-nav="sale" onclick="navigate('sale')"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Акции</span></button>
   </div>
  </div>
- <nav class="wrap secondary-nav" aria-label="Разделы"><button onclick="openLoyalty()">Карта НУР</button><button onclick="navigate('sale')">Акции</button><button onclick="openCatalogMenu()" aria-haspopup="dialog">Категории</button><button onclick="selectCat(cats[0][0])">Овощи, фрукты и зелень</button><button onclick="selectCat(cats[4][0])">Молочная продукция</button><button onclick="selectCat(cats[16][0])">Напитки</button></nav>
+ <nav class="wrap secondary-nav" aria-label="Разделы"><button onclick="openLoyalty()">Карта НУР</button><button onclick="openCatalogMenu()" aria-haspopup="dialog">Категории</button><button onclick="selectCat(cats[0][0])">Овощи, фрукты и зелень</button><button onclick="selectCat(cats[4][0])">Молочная продукция</button><button onclick="selectCat(cats[16][0])">Напитки</button></nav>
 <p class="pages-demo">Демонстрационная витрина · Цены для примера · Заказы отключены</p>
 </header>
 
@@ -494,7 +507,12 @@ body:has(.overlay.open .order-panel){overflow:hidden}
 </footer>
 
 </main>
-<nav class="mobile-nav"><button data-nav="home" onclick="navigate('home')"><svg><use href="#i-grid"/></svg>Главная</button><button data-nav="catalog" onclick="navigate('catalog')"><svg><use href="#i-bag"/></svg>Каталог</button><button data-nav="sale" onclick="navigate('sale')"><svg><use href="#i-tag"/></svg>Акции</button><button onclick="openLoyalty()"><svg><use href="#i-card"/></svg>Карта</button></nav>
+<nav class="mobile-nav" aria-label="Нижнее меню">
+ <button data-nav="home" onclick="navigate('home')"><svg><use href="#i-grid"/></svg>Главная</button>
+ <button data-nav="catalog" onclick="navigate('catalog')"><svg><use href="#i-bag"/></svg>Каталог</button>
+ <button class="bottom-cart" onclick="openCart()" aria-label="Корзина" aria-haspopup="dialog" aria-controls="panel"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Корзина</span><b id="cartCount" aria-hidden="true">0</b></button>
+ <button onclick="openLoyalty()"><svg><use href="#i-card"/></svg>Карта</button>
+</nav>
 <div class="overlay" id="overlay" onclick="if(event.target===this) closePanel()"><div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></div></div><div class="toast" id="toast" role="status"></div>
 <dialog id="productDialog" aria-labelledby="productName">
  <div class="product-view">
