@@ -118,8 +118,8 @@ body{background:#f8faf8}
 .service-inner button{font-size:13px;font-weight:650;color:var(--muted);height:100%;padding:0}
 .service-inner .service-active{color:var(--green);border-bottom:2px solid var(--green)}
 .main-header{display:flex;align-items:center;gap:14px;min-height:74px}
-.main-header .brand{margin-right:2px}
-.header-brand img{display:block;width:220px;height:auto}
+.main-header .header-brand{flex:0 1 clamp(220px,24vw,300px);min-width:0;padding:0}
+.header-brand img{display:block;width:100%;height:auto}
 .main-header .mark{width:42px;height:42px;border-radius:12px}
 .main-header .brand b{font-size:28px}
 .catalog-button{display:flex;align-items:center;gap:8px;background:var(--green);color:white;border-radius:12px;padding:12px 15px;font-weight:700;white-space:nowrap}
@@ -206,10 +206,10 @@ main.wrap{padding-top:16px}
  .service-bar,.secondary-nav,.profile-btn,.store-button{display:none}
  .mobile-store{display:flex}
  .main-header{min-height:0;padding:9px 0;flex-wrap:wrap;justify-content:space-between;gap:8px}
- .main-header .brand{margin-right:auto}.catalog-button{padding:9px 11px;font-size:13px}
- .header-brand img{width:135px}
+ .main-header .header-brand{flex:1 1 0}
+ .catalog-button{flex-shrink:0;padding:9px 11px;font-size:13px}
  .header-search{order:5;flex-basis:100%;height:41px}.header-search button{height:33px;font-size:13px;padding:0 12px}
- .main-header .header-actions{display:flex}
+ .main-header .header-actions{display:flex;flex-shrink:0}
  .mobile-nav{right:0;bottom:0;left:0;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:7px 0 max(7px,env(safe-area-inset-bottom))}
  .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:40px;color:var(--muted);font-size:10px;font-weight:600}
  .mobile-nav button.active,.mobile-nav .bottom-cart{color:var(--green)}
@@ -229,7 +229,7 @@ main.wrap{padding-top:16px}
  .product-row .price{font-size:19px}.product-row .pname{min-height:36px;font-size:14px}
  #catalogSection{scroll-margin-top:125px}
 }
-@media(max-width:380px){.catalog-button span{display:none}.catalog-button{padding:9px}.main-header .header-actions{gap:0}.header-icon{min-width:36px}.header-brand img{width:120px}}
+@media(max-width:380px){.catalog-button span{display:none}.catalog-button{padding:9px}.main-header .header-actions{gap:0}.header-icon{min-width:36px}}
 
 .overlay:has(.catalog-photos){align-items:flex-start;padding-top:5vh;padding-top:5dvh}
 .panel:has(.catalog-photos){
